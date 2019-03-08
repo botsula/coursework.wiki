@@ -20,5 +20,44 @@
 
 ==Дані, які буде отримувати програма (формат, структура згідно формату та відповідні до структури всі елементи)==
 
+Програма отримуватиме дані з Google Tasks API, який має наступну структуру:
+
+Tasks:
+'''
+  "kind": "tasks#task",
+  "id": string,
+  "etag": etag,
+  "title": string,
+  "updated": datetime,
+  "selfLink": string,
+  "parent": string,
+  "position": string,
+  "notes": string,
+  "status": string,
+  "due": datetime,
+  "completed": datetime,
+  "deleted": boolean,
+  "hidden": boolean,
+  "links": [
+    {
+      "type": string,
+      "description": string,
+      "link": string
+    }
+  ]
+'''
+
+Tasklists:
+
+'''
+  "kind": "tasks#taskList",
+  "id": string,
+  "etag": string,
+  "title": string,
+  "updated": datetime,
+  "selfLink": string
+'''
+
+
 
 ==Можливості модулів, пакунків модулів, бібліотек, які будуть використовуватися для роботи з даними у програмі==
