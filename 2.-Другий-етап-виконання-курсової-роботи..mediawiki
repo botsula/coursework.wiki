@@ -61,3 +61,18 @@ Tasklists:
 
 
 ==Можливості модулів, пакунків модулів, бібліотек, які будуть використовуватися для роботи з даними у програмі==
+
+Для роботи з даними я буду використовувати '''google-api-python-client''', а саме його модуль '''build'''.
+
+'''
+    service = build('tasks', 'v1', credentials=creds)
+'''
+З його допомогою можна обрати тип даних, з якими плануєш працювати (''tasks'' або ''tasklists'').
+
+За допомогою наступних рядків (1,2) можна або внести змінити у таски користувача, або просто прочитати і повернути у вигляді ''json''  (3).
+
+'''
+    result = service.tasks().insert(tasklist='@default', body=task).execute()
+    results = service.tasks().list(tasklist='@default').execute()
+    items = results.get('items', [])
+'''
