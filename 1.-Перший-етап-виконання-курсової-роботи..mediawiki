@@ -21,49 +21,13 @@
 Аплікація дозволятиме створювати дедлайни, редагувати їх та видаляти. Такий метод постійного нагадування, на мою думку, є достатньо ефективним і мета моєї розробки це перевірити.
 
 ==Короткий опис функціональних можливостей API==
+
 У розробці я планую користуватись Google Tasks API.
 Google Tasks API дозволяє читати та редагувати два об'єкти: "tasklists" i "tasks", а також додавати та видаляти нові об'єкти цих типів.
 
 ==Приклад використання API==
 
-Для роботи з Google Tasks API потрібно авторизувати користувача з обліковим записом Google та спитати про доступ до певних дій з його Google Tasks, у цьому випадку до редагування та перегляду. Цей приклад повертатиме назви та описи(якщо вони є) усіх "тасків" користувача. Модуль у [https://github.com/botsula/coursework/tree/master/modules/api_test.py modules] .
-'''
-    from __future__ import print_function
-    import pickle
-    import os.path
-    from googleapiclient.discovery import build
-    from google_auth_oauthlib.flow import InstalledAppFlow
-    from google.auth.transport.requests import Request
-    SCOPES = ['https://www.googleapis.com/auth/tasks', 'https://www.googleapis.com/auth/tasks.readonly']
-    creds = None
-    if os.path.exists('token.pickle'):
-        with open('token.pickle', 'rb') as token:
-            creds = pickle.load(token)
-    # If there are no (valid) credentials available, let the user log in.
-    if not creds or not creds.valid:
-        if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
-            flow = InstalledAppFlow.from_client_secrets_file(
-                CREDENTIALS_JSON, SCOPES)
-            creds = flow.run_local_server()
-        # Save the credentials for the next run
-        with open('token.pickle', 'wb') as token:
-            pickle.dump(creds, token)
-    service = build('tasks', 'v1', credentials=creds)
-    # Call the Tasks API
-    results = service.tasks().list(tasklist='@default').execute()
-    items = results.get('items', [])
-    if not items:
-        print('No task lists found.')
-    else:
-         print('Tasks:')
-         for item in items:
-             try:
-                 print(u'{0} ({1})'.format(item['title'], item['notes']))
-             except KeyError:
-                 print(u'{0}'.format(item['title']))
-'''
+Для роботи з Google Tasks API потрібно авторизувати користувача з обліковим записом Google та спитати про доступ до певних дій з його Google Tasks, у цьому випадку до редагування та перегляду. Цей приклад повертатиме назви та описи(якщо вони є) усіх "тасків" користувача. Модуль у [https://github.com/botsula/coursework/tree/master/modules/api_test.py modules/api_test.py] .
 
 ==Вимоги на систему==
 
