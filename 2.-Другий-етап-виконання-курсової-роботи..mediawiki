@@ -76,3 +76,4 @@ Tasklists:
     results = service.tasks().list(tasklist='@default').execute()
     items = results.get('items', [])
 '''
+Приклад роботи можна подивитись у [https://github.com/botsula/coursework/blob/master/modules/api_test.py modules/api_test.py]
