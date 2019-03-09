@@ -26,7 +26,7 @@ Google Tasks API дозволяє читати та редагувати два 
 
 ==Приклад використання API==
 
-Для роботи з Google Tasks API потрібно авторизувати користувача з обліковим записом Google та спитати про доступ до певних дій з його Google Tasks, у цьому випадку до редагування та перегляду. Цей приклад повертатиме назви та описи(якщо вони є) усіх "тасків" користувача. Модуль у [https://github.com/botsula/coursework/tree/master/modules modules].
+Для роботи з Google Tasks API потрібно авторизувати користувача з обліковим записом Google та спитати про доступ до певних дій з його Google Tasks, у цьому випадку до редагування та перегляду. Цей приклад повертатиме назви та описи(якщо вони є) усіх "тасків" користувача. Модуль у [https://github.com/botsula/coursework/tree/master/modules/api_test.py modules] .
 '''
     from __future__ import print_function
     import pickle
