@@ -19,28 +19,16 @@
         self.due - дедлайн створюваного таску
         self.word_title - назва таску вказана користувачем
 
-====myTask() - загальний тип даних для стягування таску з сервера:====
+====myTask() - загальний тип даних для "стягування" таску з сервера:====
         self.real_task - початковий словник таску формату Google Tasks
         self.title - назва таску
         self.updated - остання дата оновлення таску
         self.status - статус (виконано/не виконано)
-        self.notes = task_dict['notes']
-        self.due = task_dict['due']
-        self.id = task_dict['id']
-        self.type = None
-        self.success = None
-        self.static_money = None
-        self.money = None  # [now/need]
-        self.money_today = None
-
-    def __str__(self):
-        '''
-        String representation of task.
-        :return:
-        '''
-        return 'Title: {}\n'.format(self.title) + \
-               'Notes: {}\n'.format(self.notes) + \
-               'Due: {}\n'.format(self.due) + \
-               'Status: {}\n'.format(self.status) + \
-               'Updated: {}\n'.format(self.updated) + \
-               'ID: {}'.format(self.id)
+        self.notes - нотатки таску
+        self.due - дата дедлайну
+        self.id - ID таску
+        self.type - тип таску (фінансовий/звичайний)
+        self.success - чи виконані всі задачі до кінцевого терміну
+        self.static_money - сума грошей, яку потрібно відкласти за один день (за умовою, що таск фінансовий)
+        self.money - [зібрана сума, запланована сума] (за умовою, що таск фінансовий)
+        self.money_today  - сума, яку потрібно відкласти у цей день
